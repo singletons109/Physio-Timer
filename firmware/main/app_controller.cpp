@@ -5,6 +5,8 @@
 #include "breath_face.hpp"
 #include "pomodoro_face.hpp"
 #include "stopwatch_face.hpp"
+#include "countdown_face.hpp"
+
 
 namespace {
 constexpr uint32_t kFocusMsA = 25 * 60 * 1000;
