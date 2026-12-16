@@ -9,10 +9,14 @@
 
 
 namespace {
-constexpr uint32_t kFocusMsA = 25 * 60 * 1000;
-constexpr uint32_t kBreakMsA = 5 * 60 * 1000;
-constexpr uint32_t kFocusMsB = 50 * 60 * 1000;
-constexpr uint32_t kBreakMsB = 10 * 60 * 1000;
+constexpr uint32_t kDurationMsA = 30 * 1000;   // Face A: 30s
+constexpr uint32_t kDurationMsB = 60 * 1000;   // Face B: 60s
+constexpr uint32_t kDurationMsC = 120 * 1000;  // Face C: 120s
+
+const lv_color_t kColorFaceA = lv_color_make(60, 200, 120);   // Green
+const lv_color_t kColorFaceB = lv_color_make(60, 160, 240);   // Blue
+const lv_color_t kColorFaceC = lv_color_make(240, 140, 50);   // Orange
+
 
 // Hysteresis: leave the current face once past this distance from its
 // own center; return once within (90-this) of the new face's center —
