@@ -161,8 +161,6 @@ std::unique_ptr<TimerFace> AppController::CreateFace(Face face)
     return nullptr;
 }
 
-}
-
 void AppController::Update(const AttitudeEstimator::Output& attitude, uint32_t dt_ms)
 {
     UpdateBatteryView(attitude, dt_ms);
