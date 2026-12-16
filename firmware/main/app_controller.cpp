@@ -153,12 +153,14 @@ AppController::Face AppController::QuantizeFace(float screen_angle_deg) const
 std::unique_ptr<TimerFace> AppController::CreateFace(Face face)
 {
     switch (face) {
-        case Face::kA: return std::make_unique<PomodoroFace>(kFocusMsA, kBreakMsA);
-        case Face::kB: return std::make_unique<PomodoroFace>(kFocusMsB, kBreakMsB);
-        case Face::kC: return std::make_unique<StopwatchFace>();
+        case Face::kA: return std::make_unique<CountdownFace>(kDurationMsA, kColorFaceA);
+        case Face::kB: return std::make_unique<CountdownFace>(kDurationMsB, kColorFaceB);
+        case Face::kC: return std::make_unique<CountdownFace>(kDurationMsC, kColorFaceC);
         case Face::kD: return std::make_unique<BreathFace>();
     }
     return nullptr;
+}
+
 }
 
 void AppController::Update(const AttitudeEstimator::Output& attitude, uint32_t dt_ms)
